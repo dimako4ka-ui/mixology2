@@ -1,0 +1,55 @@
+const data = {
+  "Black Burn": ["Cherry Shock","Bubblegum","Apple Shock"],
+  "Jent": ["Kiwi Sour","Lemon Pie"],
+  "Sarma": ["Байкальская клубника","Лимонный леденец"],
+  "Palitra": ["Sour Raspberry","Very Berry"],
+  "Sapphire Crown": ["Ripe Mango","Lavender Tonic"]
+};
+
+const brand = document.getElementById("brand");
+const flavors = document.getElementById("flavors");
+const mixEl = document.getElementById("mix");
+const totalEl = document.getElementById("total");
+
+let mix = [];
+
+brand.innerHTML = <option>Выбери бренд</option>;
+Object.keys(data).forEach(b => brand.innerHTML += `<option>${b}</option>`);
+
+brand.onchange = () => {
+  flavors.innerHTML = "";
+  data[brand.value]?.forEach(f => {
+    const btn = document.createElement("button");
+    btn.textContent = f;
+    btn.onclick = () => add(f);
+    flavors.appendChild(btn);
+  });
+};
+
+function add(name) {
+  mix.push({ name, percent: 0 });
+  render();
+}
+
+function render() {
+  mixEl.innerHTML = "";
+  let sum = 0;
+
+  mix.forEach((m, i) => {
+    sum += m.percent;
+    mixEl.innerHTML += `
+      <li>
+        ${m.name}
+        <input type="number" value="${m.percent}"
+        onchange="update(${i},this.value)">%
+      </li>`;
+  });
+
+  totalEl.textContent = Сумма: ${sum}%;
+  totalEl.style.color = sum === 100 ? "lightgreen" : "red";
+}
+
+window.update = (i,v) => {
+  mix[i].percent = Number(v);
+  render();
+};
