@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Mixology Aromas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Mixology</h1>
+</header>
+
+<main class="card">
+  <select id="brand"></select>
+  <div id="flavors"></div>
+
+  <h2>Микс</h2>
+  <ul id="mix"></ul>
+  <p id="total">Сумма: 0%</p>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
